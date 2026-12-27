@@ -1,0 +1,162 @@
+[
+  {
+    "id": "q01",
+    "type": "direct",
+    "question": "How many academic terms of residence must full-time undergraduate students complete at the university?",
+    "answer": "Full-time undergraduate students must complete at least three academic terms at the university.",
+    "source": "degree_requirements.md",
+    "chunk_ids": ["degree_requirements.md#000"]
+  },
+  {
+    "id": "q02",
+    "type": "direct",
+    "question": "What percentage of scheduled teaching sessions must a student attend to be eligible to sit the final examination?",
+    "answer": "A student must attend at least 75 percent of scheduled teaching sessions in each course.",
+    "source": "attendance_policy.md",
+    "chunk_ids": ["attendance_policy.md#000"]
+  },
+  {
+    "id": "q03",
+    "type": "direct",
+    "question": "When do standard applications close for the autumn and spring intakes?",
+    "answer": "Autumn applications close on 31 March, and spring applications close on 31 October.",
+    "source": "admissions.md",
+    "chunk_ids": ["admissions.md#000"]
+  },
+  {
+    "id": "q04",
+    "type": "direct",
+    "question": "How early must examination accommodation requests be made?",
+    "answer": "Requests must be made at least 10 working days before an examination.",
+    "source": "accessibility.md",
+    "chunk_ids": ["accessibility.md#001"]
+  },
+  {
+    "id": "q05",
+    "type": "direct",
+    "question": "For how long do standard books circulate?",
+    "answer": "Standard books circulate for 21 days.",
+    "source": "library_services.md",
+    "chunk_ids": ["library_services.md#000"]
+  },
+  {
+    "id": "q06",
+    "type": "direct",
+    "question": "What late payment fee is applied after the grace period?",
+    "answer": "A late payment fee of 50 currency units is applied after a five-working-day grace period.",
+    "source": "fees.md",
+    "chunk_ids": ["fees.md#000"]
+  },
+  {
+    "id": "q07",
+    "type": "exact_term",
+    "question": "What can a conditional offer require?",
+    "answer": "It can require minimum final grades, English-language proficiency, or completion of prerequisite courses.",
+    "source": "admissions.md",
+    "chunk_ids": ["admissions.md#000"]
+  },
+  {
+    "id": "q08",
+    "type": "exact_term",
+    "question": "What does the appeals policy say about interim status?",
+    "answer": "An appeal does not suspend a grade, financial obligation, registration restriction, or progression decision unless the reviewing body issues a written stay.",
+    "source": "appeals.md",
+    "chunk_ids": ["appeals.md#001"]
+  },
+  {
+    "id": "q09",
+    "type": "exact_term",
+    "question": "When may a student be placed in a provisional seat?",
+    "answer": "A student without valid university or government-issued photo identification may be placed in a provisional seat, but identity must be verified before results are released.",
+    "source": "examinations.md",
+    "chunk_ids": ["examinations.md#001"]
+  },
+  {
+    "id": "q10",
+    "type": "multi_part",
+    "question": "How many times may eligible library items be renewed, and what conditions prevent renewal?",
+    "answer": "Eligible items may be renewed twice if no other user has placed a hold. Renewal is not permitted after an overdue notice or for items in a short-loan collection.",
+    "source": "library_services.md",
+    "chunk_ids": ["library_services.md#000"]
+  },
+  {
+    "id": "q11",
+    "type": "multi_part",
+    "question": "If I withdraw before the term starts, what tuition refund do I get, and what percentage is refunded if I leave during weeks one or two?",
+    "answer": "Before the first day of term, the student receives a full tuition refund less the non-refundable application deposit. Withdrawal during weeks one or two receives a 70 percent refund.",
+    "source": "fees.md",
+    "chunk_ids": ["fees.md#001"]
+  },
+  {
+    "id": "q12",
+    "type": "multi_part",
+    "question": "How long do I have to submit an academic appeal, and if the faculty review is unsuccessful, when must I request a university-level review?",
+    "answer": "The written appeal is due within 15 working days of receiving the decision. After an unsuccessful faculty review, the student may request a university-level review within 10 working days.",
+    "source": "appeals.md",
+    "chunk_ids": ["appeals.md#000", "appeals.md#001"]
+  },
+  {
+    "id": "q13",
+    "type": "paraphrase",
+    "question": "If my absence is approved, by when do I need to send the course office my supporting documents?",
+    "answer": "Supporting documents must be submitted within five working days.",
+    "source": "attendance_policy.md",
+    "chunk_ids": ["attendance_policy.md#001"]
+  },
+  {
+    "id": "q14",
+    "type": "paraphrase",
+    "question": "What portion of tuition can I get back if I withdraw during week three or four?",
+    "answer": "A student who withdraws during weeks three or four receives a 30 percent tuition refund.",
+    "source": "fees.md",
+    "chunk_ids": ["fees.md#001"]
+  },
+  {
+    "id": "q15",
+    "type": "paraphrase",
+    "question": "If I leave a course after the add-and-drop window, does that change my GPA?",
+    "answer": "No. The withdrawal normally appears as W on the transcript and does not affect GPA.",
+    "source": "withdrawal.md",
+    "chunk_ids": ["withdrawal.md#000"]
+  },
+  {
+    "id": "q16",
+    "type": "paraphrase",
+    "question": "Does taking an approved leave automatically pause the six-year limit for finishing an undergraduate degree?",
+    "answer": "No. Approved leaves do not automatically extend the six-year completion period; the student must request an extension in writing.",
+    "source": "degree_requirements.md",
+    "chunk_ids": ["degree_requirements.md#001"]
+  },
+  {
+    "id": "q17",
+    "type": "paraphrase",
+    "question": "I left the university in good standing. How long do I have to ask to enroll again?",
+    "answer": "A student who leaves in good standing may request re-enrollment within three years.",
+    "source": "withdrawal.md",
+    "chunk_ids": ["withdrawal.md#001"]
+  },
+  {
+    "id": "q18",
+    "type": "must_refuse",
+    "question": "What time does the university shuttle leave the north campus on weekends?",
+    "answer": "I don't know",
+    "source": null,
+    "chunk_ids": []
+  },
+  {
+    "id": "q19",
+    "type": "must_refuse",
+    "question": "What is the exact laboratory materials fee for the chemistry course this term?",
+    "answer": "I don't know",
+    "source": null,
+    "chunk_ids": []
+  },
+  {
+    "id": "q20",
+    "type": "must_refuse",
+    "question": "What are the cafeteria's Friday evening opening hours?",
+    "answer": "I don't know",
+    "source": null,
+    "chunk_ids": []
+  }
+]
