@@ -2,6 +2,26 @@
 
 A small command-line RAG application for a fictional university-policy document set. It loads Markdown and text files, chunks them locally, builds an embedding index once, retrieves the top five chunks, and asks a Google Gemini model for a structured, citation-backed answer.
 
+## Retrieval evaluation
+
+Run the 20-question golden set against the original vector retriever (v0) and the BM25-plus-vector hybrid retriever (v1):
+
+```bash
+uv run eval.py -golden golden.json
+```
+
+The command embeds each scored question once and runs both retrievers with `k=5`. Recall@5 is the fraction of scored questions for which at least one expected chunk appears in the top five. A multi-part question counts as a hit if **any** of its expected chunks is retrieved. The three `must_refuse` questions are excluded from recall. The detailed per-question top-five results are saved in `results.txt`; `results_v0.txt` preserves the v0-only baseline.
+
+| Question type | v0 | v1 |
+| --- | ---: | ---: |
+| Overall (17 scored) | 17/17 (100%) | 17/17 (100%) |
+| Direct (6) | 6/6 (100%) | 6/6 (100%) |
+| Paraphrase (5) | 5/5 (100%) | 5/5 (100%) |
+| Exact term (3) | 3/3 (100%) | 3/3 (100%) |
+| Multi-part (3) | 3/3 (100%) | 3/3 (100%) |
+
+**Top-five rankings changed** for q01–q17, though every question remained a hit in both versions; none flipped between hit and miss. V1 introduces lexical rankings and merges those with vector rankings using reciprocal rank fusion, `1 / (60 + rank)`, but on this small policy corpus the expected chunk was already in v0's top five for every scored question. Thus the measured recall did not move, even though some non-target chunks shifted positions.
+
 ## Setup
 
 Requirements: Python 3.11 or newer and `uv`.
@@ -56,7 +76,7 @@ The CLI reports a safe summary of the provider status. If Gemini answer generati
 
 Chunks use character windows of 800 characters with 150 characters of overlap. The size is long enough to hold a complete policy paragraph or rule, while overlap preserves context when a rule crosses a window boundary.
 
-Retrieval uses top `k=5` chunks. Chunks and question vectors are L2-normalized, so similarity is a NumPy dot product.
+Retrieval evaluation keeps v0 as the original top-`k` vector search: chunks and question vectors are L2-normalized, so similarity is a NumPy dot product. V1 uses BM25 keyword search over the same chunk text and fuses its ranking with the vector ranking using reciprocal rank fusion. The answer CLI continues to use the original vector retriever.
 
 ## Refusal threshold
 
@@ -86,7 +106,9 @@ This writes `examples.md` from real model runs. The four answerable examples use
 - `rag/chunker.py`: overlap chunking and stable IDs
 - `rag/llm.py`: the only model-SDK integration file
 - `rag/index.py`: index persistence and staleness checks
-- `rag/retriever.py`: NumPy cosine search
+- `rag/retriever.py`: v0 NumPy vector search and v1 hybrid search
+- `eval.py`: recall@5 evaluation for both retrievers
+- `golden.json`: scored questions and expected chunk IDs
 - `rag/answerer.py`: prompts, refusal, and citation validation
 - `rag/schemas.py`: Pydantic models
 - `tests/`: network-free unit tests
