@@ -8,6 +8,7 @@ dependencies = [
     "numpy>=2.4.6",
     "pydantic>=2.14.4",
     "python-dotenv>=1.2.4",
+    "rank-bm25>=0.2.2",
 ]
 
 [dependency-groups]

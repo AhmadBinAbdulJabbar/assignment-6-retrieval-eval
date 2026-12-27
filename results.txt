@@ -1,0 +1,28 @@
+v0 recall@5: 17/17 (100.0%)
+v1 recall@5: 17/17 (100.0%)
+By question type:
+  direct: v0=6/6 (100.0%); v1=6/6 (100.0%)
+  paraphrase: v0=5/5 (100.0%); v1=5/5 (100.0%)
+  exact_term: v0=3/3 (100.0%); v1=3/3 (100.0%)
+  multi_part: v0=3/3 (100.0%); v1=3/3 (100.0%)
+Per question:
+  q01 direct: v0=hit top5=[degree_requirements.md#000, degree_requirements.md#001, withdrawal.md#001, attendance_policy.md#000, grading.md#001]; v1=hit top5=[degree_requirements.md#000, degree_requirements.md#001, withdrawal.md#001, admissions.md#000, attendance_policy.md#000]
+  q02 direct: v0=hit top5=[attendance_policy.md#000, attendance_policy.md#001, examinations.md#000, examinations.md#001, withdrawal.md#000]; v1=hit top5=[attendance_policy.md#000, examinations.md#001, attendance_policy.md#001, withdrawal.md#000, grading.md#000]
+  q03 direct: v0=hit top5=[admissions.md#000, fees.md#000, admissions.md#001, fees.md#001, withdrawal.md#000]; v1=hit top5=[admissions.md#000, fees.md#000, degree_requirements.md#001, withdrawal.md#000, library_services.md#000]
+  q04 direct: v0=hit top5=[accessibility.md#001, accessibility.md#000, examinations.md#001, examinations.md#000, examinations.md#002]; v1=hit top5=[accessibility.md#001, accessibility.md#000, attendance_policy.md#001, examinations.md#000, examinations.md#001]
+  q05 direct: v0=hit top5=[library_services.md#000, library_services.md#001, degree_requirements.md#001, fees.md#000, fees.md#001]; v1=hit top5=[library_services.md#000, library_services.md#001, degree_requirements.md#001, grading.md#000, academic_integrity.md#000]
+  q06 direct: v0=hit top5=[fees.md#000, library_services.md#000, library_services.md#001, fees.md#001, attendance_policy.md#000]; v1=hit top5=[fees.md#000, library_services.md#000, admissions.md#000, attendance_policy.md#000, library_services.md#001]
+  q07 exact_term: v0=hit top5=[admissions.md#001, admissions.md#000, degree_requirements.md#001, accessibility.md#001, accessibility.md#000]; v1=hit top5=[admissions.md#000, admissions.md#001, withdrawal.md#001, degree_requirements.md#000, grading.md#001]
+  q08 exact_term: v0=hit top5=[appeals.md#001, appeals.md#000, grading.md#001, admissions.md#001, student_conduct.md#001]; v1=hit top5=[appeals.md#001, grading.md#001, appeals.md#000, student_conduct.md#001, admissions.md#001]
+  q09 exact_term: v0=hit top5=[examinations.md#001, admissions.md#001, examinations.md#002, admissions.md#000, accessibility.md#001]; v1=hit top5=[examinations.md#001, admissions.md#001, examinations.md#000, admissions.md#000, withdrawal.md#001]
+  q10 multi_part: v0=hit top5=[library_services.md#000, library_services.md#001, degree_requirements.md#001, fees.md#000, attendance_policy.md#000]; v1=hit top5=[library_services.md#000, library_services.md#001, withdrawal.md#001, attendance_policy.md#000, fees.md#001]
+  q11 multi_part: v0=hit top5=[fees.md#001, fees.md#000, withdrawal.md#000, withdrawal.md#001, grading.md#001]; v1=hit top5=[fees.md#001, withdrawal.md#000, fees.md#000, withdrawal.md#001, degree_requirements.md#001]
+  q12 multi_part: v0=hit top5=[appeals.md#001, appeals.md#000, grading.md#001, attendance_policy.md#001, degree_requirements.md#001]; v1=hit top5=[appeals.md#001, appeals.md#000, admissions.md#001, grading.md#001, degree_requirements.md#001]
+  q13 paraphrase: v0=hit top5=[attendance_policy.md#001, attendance_policy.md#000, accessibility.md#001, grading.md#001, withdrawal.md#000]; v1=hit top5=[attendance_policy.md#001, attendance_policy.md#000, accessibility.md#001, withdrawal.md#000, appeals.md#001]
+  q14 paraphrase: v0=hit top5=[fees.md#001, fees.md#000, withdrawal.md#000, withdrawal.md#001, grading.md#001]; v1=hit top5=[fees.md#001, fees.md#000, withdrawal.md#001, withdrawal.md#000, grading.md#001]
+  q15 paraphrase: v0=hit top5=[withdrawal.md#000, grading.md#000, withdrawal.md#001, grading.md#001, attendance_policy.md#001]; v1=hit top5=[withdrawal.md#000, grading.md#000, attendance_policy.md#001, withdrawal.md#001, grading.md#001]
+  q16 paraphrase: v0=hit top5=[degree_requirements.md#001, withdrawal.md#001, grading.md#001, withdrawal.md#000, attendance_policy.md#001]; v1=hit top5=[degree_requirements.md#001, grading.md#001, degree_requirements.md#000, attendance_policy.md#001, withdrawal.md#001]
+  q17 paraphrase: v0=hit top5=[withdrawal.md#001, degree_requirements.md#001, grading.md#001, withdrawal.md#000, admissions.md#001]; v1=hit top5=[withdrawal.md#001, degree_requirements.md#001, admissions.md#001, appeals.md#000, withdrawal.md#000]
+  q18 must_refuse: v0=unscored; v1=unscored
+  q19 must_refuse: v0=unscored; v1=unscored
+  q20 must_refuse: v0=unscored; v1=unscored

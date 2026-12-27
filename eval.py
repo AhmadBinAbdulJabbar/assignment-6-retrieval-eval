@@ -1,4 +1,4 @@
-"""Evaluate the original vector retriever against a golden question set."""
+"""Evaluate vector and hybrid retrieval against a golden question set."""
 
 import argparse
 import json
@@ -10,14 +10,14 @@ from dotenv import load_dotenv
 
 from rag.index import ensure_index
 from rag.llm import embed_texts
-from rag.retriever import search
+from rag.retriever import hybrid_search, search
 
 K = 5
 QUESTION_TYPES = {"direct", "paraphrase", "exact_term", "multi_part", "must_refuse"}
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Evaluate v0 retrieval recall@5.")
+    parser = argparse.ArgumentParser(description="Evaluate v0 and v1 retrieval recall@5.")
     parser.add_argument("-golden", required=True, help="Path to the golden question JSON file")
     return parser.parse_args()
 
@@ -86,34 +86,56 @@ def main() -> int:
         print(f"Error: {error}", file=sys.stderr)
         return 1
 
-    hits_by_type: dict[str, list[int]] = defaultdict(lambda: [0, 0])
-    results: dict[str, tuple[bool, list[str]]] = {}
+    hits_by_type: dict[str, dict[str, list[int]]] = {
+        version: defaultdict(lambda: [0, 0]) for version in ("v0", "v1")
+    }
+    results: dict[str, dict[str, tuple[bool, list[str]]]] = {"v0": {}, "v1": {}}
     for question, query_vector in zip(scored, query_vectors, strict=True):
-        retrieved = search(query_vector, vectors, chunks, k=K)
-        retrieved_ids = [chunk.chunk_id for chunk, _ in retrieved]
-        hit = bool(set(question["chunk_ids"]) & set(retrieved_ids))
-        counts = hits_by_type[question["type"]]
-        counts[0] += int(hit)
-        counts[1] += 1
-        results[question["id"]] = hit, retrieved_ids
+        for version, retrieved in (
+            ("v0", search(query_vector, vectors, chunks, k=K)),
+            (
+                "v1",
+                hybrid_search(
+                    question["question"].strip(), query_vector, vectors, chunks, k=K
+                ),
+            ),
+        ):
+            retrieved_ids = [chunk.chunk_id for chunk, _ in retrieved]
+            hit = bool(set(question["chunk_ids"]) & set(retrieved_ids))
+            counts = hits_by_type[version][question["type"]]
+            counts[0] += int(hit)
+            counts[1] += 1
+            results[version][question["id"]] = hit, retrieved_ids
 
-    hits = sum(hit for hit, _ in results.values())
-    print(f"v0 recall@{K}: {hits}/{len(scored)} ({hits / len(scored):.1%})")
+    total_hits = {
+        version: sum(hit for hit, _ in result.values())
+        for version, result in results.items()
+    }
+    for version in ("v0", "v1"):
+        hits = total_hits[version]
+        print(f"{version} recall@{K}: {hits}/{len(scored)} ({hits / len(scored):.1%})")
     print("By question type:")
     for question_type in ("direct", "paraphrase", "exact_term", "multi_part"):
-        type_hits, type_total = hits_by_type[question_type]
-        if type_total:
-            print(f"  {question_type}: {type_hits}/{type_total} ({type_hits / type_total:.1%})")
+        scores = []
+        for version in ("v0", "v1"):
+            type_hits, type_total = hits_by_type[version][question_type]
+            if type_total:
+                scores.append(f"{version}={type_hits}/{type_total} ({type_hits / type_total:.1%})")
+        if scores:
+            print(f"  {question_type}: " + "; ".join(scores))
 
     print("Per question:")
     for question in questions:
         if question["type"] == "must_refuse":
-            print(f"  {question['id']} {question['type']}: v0=unscored")
+            print(f"  {question['id']} {question['type']}: v0=unscored; v1=unscored")
             continue
-        hit, retrieved_ids = results[question["id"]]
-        top_ids = ", ".join(retrieved_ids)
-        status = "hit" if hit else "miss"
-        print(f"  {question['id']} {question['type']}: v0={status}; top5=[{top_ids}]")
+        version_results = []
+        for version in ("v0", "v1"):
+            hit, retrieved_ids = results[version][question["id"]]
+            status = "hit" if hit else "miss"
+            top_ids = ", ".join(retrieved_ids)
+            version_results.append(f"{version}={status} top5=[{top_ids}]")
+        print(f"  {question['id']} {question['type']}: " + "; ".join(version_results))
     return 0
 
 
