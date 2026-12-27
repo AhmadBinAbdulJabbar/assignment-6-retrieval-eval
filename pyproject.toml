@@ -1,0 +1,19 @@
+[project]
+name = "assignment4-rag"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "google-genai>=3.11.1",
+    "groq>=1.7.0",
+    "numpy>=2.4.6",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
